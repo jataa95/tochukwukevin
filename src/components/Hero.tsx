@@ -64,10 +64,12 @@ export function Hero() {
           </p>
           <div className="hero__actions">
             <a href="#works" className="btn btn--light">
-              View the work
+              <span>View the work</span>
+              <i className="btn__arrow btn__arrow--down" aria-hidden>↓</i>
             </a>
             <a href="#commissions" className="btn btn--ghost">
-              Commissions open
+              <span>Commissions open</span>
+              <i className="btn__arrow" aria-hidden>→</i>
             </a>
           </div>
         </div>

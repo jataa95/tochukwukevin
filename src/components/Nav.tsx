@@ -46,7 +46,8 @@ export function Nav() {
           ))}
         </nav>
         <a href="#commissions" className="btn btn--light nav__cta">
-          Commission a portrait
+          <span>Commission a portrait</span>
+          <i className="btn__arrow" aria-hidden>→</i>
         </a>
         <button className="nav__toggle" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>

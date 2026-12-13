@@ -140,11 +140,13 @@ export function Works() {
               </dl>
               <p className="lightbox__story">{w.story}</p>
               <div className="lightbox__nav">
-                <button className="btn btn--ghost" onClick={() => step(-1)}>
-                  ← Prev
+                <button className="btn btn--ghost btn--back" onClick={() => step(-1)}>
+                  <i className="btn__arrow" aria-hidden>←</i>
+                  <span>Prev</span>
                 </button>
                 <button className="btn btn--ghost" onClick={() => step(1)}>
-                  Next →
+                  <span>Next</span>
+                  <i className="btn__arrow" aria-hidden>→</i>
                 </button>
               </div>
             </div>

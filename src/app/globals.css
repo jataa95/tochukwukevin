@@ -224,52 +224,119 @@ em {
   color: var(--muted);
 }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons ----------
+   Gallery-label style: square, small caps-style label, an arrow tile, and a
+   charcoal stroke that wipes across on hover. */
 .btn {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
+  gap: 18px;
+  height: 50px;
+  padding: 0 5px 0 20px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   isolation: isolate;
-  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+  transition: color 0.55s var(--ease), border-color 0.55s var(--ease);
+}
+.btn--back {
+  padding: 0 20px 0 5px;
 }
 .btn::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: inherit;
-  transform: translateY(101%);
-  transition: transform 0.5s var(--ease);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
 }
-.btn:hover::before {
-  transform: none;
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
 }
+.btn__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 1px;
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0;
+  transition: background 0.55s var(--ease), color 0.55s var(--ease), transform 0.55s var(--ease);
+}
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow {
+  transform: translateX(3px);
+}
+.btn--back:hover .btn__arrow,
+.btn--back:focus-visible .btn__arrow {
+  transform: translateX(-3px);
+}
+/* light: paper label, charcoal tile; hover turns it charcoal */
 .btn--light {
   background: var(--paper);
   color: var(--ink-dark);
 }
 .btn--light::before {
+  background: var(--ink-dark);
+}
+.btn--light .btn__arrow {
+  background: var(--ink-dark);
+  color: var(--paper);
+}
+.btn--light:hover,
+.btn--light:focus-visible {
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+.btn--light:hover .btn__arrow,
+.btn--light:focus-visible .btn__arrow {
+  background: var(--paper);
+  color: var(--ink-dark);
+}
+/* on the charcoal CTA panel, the hover stroke needs to read against it */
+.cta .btn--light::before {
   background: #fff;
 }
+.cta .btn--light:hover,
+.cta .btn--light:focus-visible {
+  color: var(--ink-dark);
+  box-shadow: none;
+}
+.cta .btn--light:hover .btn__arrow,
+.cta .btn--light:focus-visible .btn__arrow {
+  background: var(--ink-dark);
+  color: var(--paper);
+}
+/* ghost: hairline frame, outlined tile; hover fills with paper */
 .btn--ghost {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(236, 230, 220, 0.28);
   color: var(--ink);
 }
 .btn--ghost::before {
   background: var(--paper);
 }
-.btn--ghost:hover {
+.btn--ghost .btn__arrow {
+  border: 1px solid rgba(236, 230, 220, 0.28);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
   color: var(--ink-dark);
   border-color: var(--paper);
+}
+.btn--ghost:hover .btn__arrow,
+.btn--ghost:focus-visible .btn__arrow {
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: var(--paper);
 }
 
 /* ---------- reveal ---------- */
@@ -341,8 +408,12 @@ em {
 }
 .nav__cta {
   display: none;
-  height: 40px;
-  font-size: 14px;
+  height: 42px;
+  font-size: 11px;
+}
+.nav__cta .btn__arrow {
+  width: 32px;
+  height: 32px;
 }
 .nav__toggle {
   display: grid;
@@ -1418,4 +1489,8 @@ em {
     opacity: 1;
     transform: none;
   }
+}
+.btn:hover .btn__arrow--down,
+.btn:focus-visible .btn__arrow--down {
+  transform: translateY(3px);
 }
