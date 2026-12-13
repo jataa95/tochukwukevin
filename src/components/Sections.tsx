@@ -127,12 +127,12 @@ export function Commissions() {
           <div className="cta__actions">
             <a href={site.instagram} target="_blank" rel="noreferrer" className="btn btn--light">
               <span>DM {site.handle}</span>
-              <i className="btn__arrow" aria-hidden>↗</i>
+              <i className="btn__arrow btn__arrow--out" aria-hidden>↗</i>
             </a>
             {site.email && (
               <a href={`mailto:${site.email}?subject=Portrait%20commission`} className="btn btn--ghost">
                 <span>Email instead</span>
-                <i className="btn__arrow" aria-hidden>↗</i>
+                <i className="btn__arrow btn__arrow--out" aria-hidden>↗</i>
               </a>
             )}
           </div>
